@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <script src="./script.js"></script>
+</head>
+<body>
+  <div class="d-flex justify-content-center align-items-center vh-100">
+    <div style="height: 500px; width: 480px; background-color: black;" 
+         class="d-flex flex-column justify-content-center align-items-center p-4 rounded">
+
+      <h1 style="color: red; text-align: center;" class="mb-4">BMI CALCULATOR</h1>
+
+      
+      <input id="weight" type="text" placeholder="Enter weight (kg)" 
+             class="form-control mb-3" 
+             style="height: 40px; width: 400px;">
+
+      
+      <input id="height" type="text" placeholder="Enter height (m)" 
+             class="form-control mb-3" 
+             style="height: 40px; width: 400px;">
+
+      
+      <button  onclick="bmiCalc()"  class="btn border border-2 border-white rounded" 
+              style="height: 40px; width: 150px; background-color: aquamarine;">
+        Calculate
+      </button>
+
+      <h3  id="bmi" style="color: blue;"> </h3>
+      <h3  id ="cat" style="color: blue;"> </h3>
+
+
+    </div>
+  </div>
+</body>
+<script>
+  const bmiCalc=()=>{
+
+  
+let weight= document.getElementById('weight').value
+let height=document.getElementById('height').value
+
+if(weight && height)
+{
+  
+   let BMI=weight/(height*height)
+
+  if(BMI<18.5)
+{
+  bmi.innerHTML=`${BMI}`
+  cat.style.color="yellow"
+  document.getElementById("cat").innerHTML="underweight"
+
+}
+else if(BMI>=18.5 && BMI<24.9)
+{
+ bmi.innerHTML=`${BMI}`
+cat.style.color="green"
+document.getElementById("cat").innerHTML="normal weight"
+
+}
+else if(BMI >=25 && BMI<29.9)
+{
+ bmi.innerHTML=`${BMI}`
+ cat.style.color="orange"
+ document.getElementById("cat").innerHTML="over weight"
+
+}
+else if(BMI>=30)
+{
+   bmi.innerHTML=`${BMI}`
+ cat.style.color="red"
+ document.getElementById("cat").innerHTML="obesity"
+
+}
+}
+else{
+  document.getElementById("cat").innerHTML="Enter valid data"
+}
+
+
+}
+
+
+
+
+</script>
+</html>
